@@ -11,6 +11,14 @@ namespace DotLiquid.Tests.Tags
     public class ParamTests
     {
         [Test]
+        [SetCulture("tr-TR")]
+        public void TestInitialize_UppercaseUsingUnderTurkishCulture()
+        {
+            var tag = new Param();
+            Assert.DoesNotThrow(() => tag.Initialize("param", "USING='ShopifyFilters'", new List<string>()));
+        }
+
+        [Test]
         public void TestInitialize_SyntaxValidation()
         {
             var tokens = new List<string>();

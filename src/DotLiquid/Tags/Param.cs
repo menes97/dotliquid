@@ -43,7 +43,7 @@ namespace DotLiquid.Tags
                 throw new SyntaxException("Invalid markup format for tag Param: " + markup);
 
             // Ensure the markup refers to a valid param (discard underscore to support both Ruby and C# naming)
-            var paramName = syntaxMatch.Groups[1].Value.Replace("_", "").ToLower();
+            var paramName = syntaxMatch.Groups[1].Value.Replace("_", "").ToLowerInvariant();
             if (!Params.ContainsKey(paramName))
                 throw new SyntaxException(
                     message: "ParamTagSyntaxException",
